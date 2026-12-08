@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CNN Image Classifier</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <header>
+            <p class="eyebrow">DEEP LEARNING PROJECT</p>
+            <h1>CNN Image Classifier</h1>
+            <p class="subtitle">Upload an image and let the CNN predict its category.</p>
+        </header>
+
+        <section class="panel">
+            <form method="POST" enctype="multipart/form-data">
+                <label for="image">Choose an image</label>
+                <input id="image" type="file" name="image"
+                       accept=".png,.jpg,.jpeg,.bmp,.webp" required>
+                <button type="submit">Classify Image</button>
+            </form>
+
+            {% if error %}
+                <div class="message error">{{ error }}</div>
+            {% endif %}
+
+            {% if prediction %}
+                <div class="result">
+                    {% if image_url %}
+                        <img class="preview" src="{{ image_url }}" alt="Uploaded image preview">
+                    {% endif %}
+                    <p class="result-label">Predicted category</p>
+                    <h2>{{ prediction|title }}</h2>
+                    <p>Model confidence: <strong>{{ "%.2f"|format(confidence) }}%</strong></p>
+                </div>
+            {% endif %}
+        </section>
+
+        <section class="info">
+            <h3>Dataset categories</h3>
+            <p>Airplane · Automobile · Bird · Cat · Deer · Dog · Frog · Horse · Ship · Truck</p>
+            <p class="note">This model is trained on CIFAR-10 (32 × 32 pixel images). Predictions on unrelated images may be less accurate.</p>
+        </section>
+        <footer>Built with Python, TensorFlow and Flask</footer>
+    </main>
+</body>
+</html>
